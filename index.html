@@ -208,20 +208,19 @@
   .info-row dd{font-size:17px;font-weight:500}
   .info-row dd small{display:block;font-size:14px;color:var(--mute);font-weight:400}
   .banner-img{margin-top:26px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-  .map{position:relative;border-radius:var(--r);overflow:hidden;min-height:460px;background:
-      linear-gradient(var(--paper-2) 1px,transparent 1px) 0 0/40px 40px,
-      linear-gradient(90deg,var(--paper-2) 1px,transparent 1px) 0 0/40px 40px,#fff;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:30px}
-  .map .road{position:absolute;background:#e9e5dc}
-  .map .r1{left:0;right:0;top:44%;height:26px}.map .r2{top:0;bottom:0;left:58%;width:22px}.map .r3{left:0;right:30%;top:18%;height:12px;transform:rotate(-8deg)}
-  .map .lbl{position:absolute;font-size:12px;color:var(--mute);font-weight:500}
-  .pin{position:absolute;left:58%;top:44%;transform:translate(-30%,-100%)}
-  .pin .dot{width:46px;height:46px;border-radius:50% 50% 50% 0;background:var(--ink);transform:rotate(-45deg);display:grid;place-items:center;box-shadow:0 12px 24px -8px rgba(16,26,43,.55);border:2px solid var(--brass)}
-  .pin .dot b{transform:rotate(45deg);color:#fff;font-family:"Noto Serif KR",serif}
-  .pin .pulse{position:absolute;left:4px;bottom:-12px;width:38px;height:14px;border-radius:50%;background:rgba(196,164,108,.35);animation:pulse 2s infinite}
-  @keyframes pulse{50%{transform:scale(1.6);opacity:.2}}
-  .map-card{position:relative;background:var(--ink);color:#fff;border-radius:14px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .map{position:relative;border-radius:var(--r);overflow:hidden;min-height:460px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+  .map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+  .map-ring{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:2px solid var(--brass);box-shadow:0 0 0 6px rgba(196,164,108,.18);animation:ring 2.4s ease-in-out infinite;pointer-events:none}
+  @keyframes ring{50%{transform:scale(1.12);opacity:.6}}
+  .map-card{position:relative;background:var(--ink);color:#fff;border-radius:14px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;box-shadow:0 20px 40px -16px rgba(16,26,43,.5)}
   .map-card b{font-size:17px}.map-card span{display:block;font-size:13px;color:#b9bcc3}
   .map-card .btn{height:42px;font-size:14px;flex-shrink:0}
+  .storefront{position:relative;margin-top:28px;border-radius:var(--r);overflow:hidden;aspect-ratio:21/9;background:var(--paper)}
+  .storefront img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+  .storefront figcaption{position:absolute;left:24px;bottom:24px;background:rgba(16,26,43,.85);backdrop-filter:blur(8px);color:#fff;border-radius:14px;padding:16px 20px}
+  .storefront figcaption b{display:block;font-size:17px}
+  .storefront figcaption span{font-size:13.5px;color:#c9ccd2}
+  @media (max-width:640px){.storefront{aspect-ratio:auto;background:var(--ink)}.storefront img{aspect-ratio:4/3;object-position:22% 60%}.storefront figcaption{position:static;border-radius:0;background:var(--ink)}}
 
   .band{background:var(--forest);color:#fff;padding:72px 0}
   .band .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
@@ -511,16 +510,17 @@
           <div class="info-row"><dt>웹하드</dt><dd><a data-webhard href="#" target="_blank" rel="noopener">only.webhard.co.kr</a><small>아이디 <span data-k="whId"></span> · 비밀번호 <span data-k="whPw"></span></small></dd></div>
           <div class="info-row" data-row="hours"><dt>영업시간</dt><dd><span data-k="hours"></span><small data-k="holiday"></small></dd></div>
         </dl>
-        <div class="banner-img"><img src="img/banner.jpg" alt="영진문화사 간판 — 복사·인쇄·제본·출력, 02-765-3329" loading="lazy"></div>
       </div>
       <div class="map">
-        <div class="road r1"></div><div class="road r2"></div><div class="road r3"></div>
-        <span class="lbl" style="left:24px;top:calc(44% + 32px)">성균관로</span>
-        <span class="lbl" style="left:calc(58% + 30px);top:24px">혜화역 방면 ↑</span>
-        <div class="pin"><div class="dot"><b>영</b></div><div class="pulse"></div></div>
+        <img src="img/map.png" alt="영진문화사 주변 지도 — 성균관로, 하마비와 탕평비각 옆" loading="lazy">
+        <span class="map-ring" aria-hidden="true"></span>
         <div class="map-card"><div><b>영진문화사</b><span>혜화역 4번 출구 · 도보 약 10분</span></div><a class="btn btn-brass" data-map href="#" target="_blank" rel="noopener">카카오맵 ↗</a></div>
       </div>
     </div>
+    <figure class="storefront reveal">
+      <img src="img/storefront.jpg" alt="성균관대학교 정문 옆 영진문화사 건물과 간판" loading="lazy">
+      <figcaption><b>성균관대학교 정문 바로 옆</b><span>하마비와 탕평비각 옆, 노란 간판을 찾아 주세요</span></figcaption>
+    </figure>
   </div>
 </section>
 
