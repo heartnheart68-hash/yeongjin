@@ -306,3 +306,30 @@ footer p{margin-top:14px;line-height:1.9}
 section.first{padding-top:80px}
 @media (max-width:960px){.quick{grid-template-columns:1fr 1fr}.menu a.active:before{display:none}.menu.open a.active{background:var(--paper-2)}}
 @media (max-width:640px){.quick{grid-template-columns:1fr}.q-card{min-height:190px}.page-hero{padding:44px 0 38px}.page-nav{flex-direction:column;padding-bottom:70px}.page-nav .next{text-align:left}}
+
+/* ---------- 모바일·태블릿: 상단 메뉴 항상 표시 ---------- */
+@media (max-width:960px){
+  .nav{flex-wrap:wrap;height:auto;padding-top:12px;row-gap:0}
+  .burger{display:none!important}
+  .menu{display:flex!important;position:static!important;flex-direction:row!important;order:3;width:calc(100% + 56px);margin:10px -28px 0;padding:0 28px;gap:22px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-top:1px solid var(--line);background:transparent!important;font-size:15.5px}
+  .menu::-webkit-scrollbar{display:none}
+  .menu a{flex-shrink:0;padding:13px 0!important;border:0!important;white-space:nowrap}
+  .menu a.active{background:none!important}
+  .menu a.active:before{display:block!important;bottom:0}
+  .menu a.hot:after{right:-7px;top:11px}
+}
+@media (max-width:640px){
+  .nav{padding-top:10px}
+  .menu{width:calc(100% + 40px);margin:8px -20px 0;padding:0 20px;gap:16px;font-size:15px}
+}
+@media (max-width:640px){
+  .nav{padding-top:8px}
+  .logo-mark{height:32px}.logo{font-size:21px}
+  .menu{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0;overflow:visible;margin-top:8px;font-size:14.5px}
+  .menu a{text-align:center;padding:10px 0!important}
+  .menu a:nth-child(-n+3){border-bottom:1px solid var(--line)!important}
+  .menu a:not(:nth-child(3n)){box-shadow:inset -1px 0 0 var(--line)}
+  .menu a.active{color:var(--brass-d);background:rgba(196,164,108,.1)!important}
+  .menu a.active:before{left:30%;right:30%}
+  .menu a.hot:after{right:auto;margin-left:3px;position:relative;display:inline-block;top:-8px}
+}
