@@ -358,3 +358,44 @@ section.first{padding-top:80px}
   .menu{gap:16px;font-size:15.5px}
   .logo{font-size:24px}.logo-mark{height:38px}.logo>span{padding-left:10px}
 }
+
+/* ---------- 상단 메뉴: 모든 화면에서 이미지처럼 (로고 · 메뉴 · 웹하드/카톡 표시 · 버튼) ---------- */
+@media (max-width:1240px) and (min-width:961px){
+  .nav-cta .btn-line{display:inline-flex!important}
+  .nav{gap:12px}
+  .logo{font-size:22px;gap:10px}.logo-mark{height:34px}.logo small{font-size:10.5px;letter-spacing:.14em}
+  .menu{gap:13px;font-size:14.5px}
+  .menu .files-link{gap:5px}
+  .menu .sub i{font-size:10px;padding:3px 5px}
+  .nav .btn{height:36px;padding:0 13px;font-size:13.5px}
+}
+@media (max-width:960px){
+  .nav-cta{display:flex!important;margin-left:auto}
+  .menu{overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;padding-right:28px!important;justify-content:space-between;gap:10px!important}
+  .menu a{flex-shrink:1}
+}
+@media (max-width:640px){
+  .nav{padding-top:10px;gap:8px}
+  .logo{font-size:20px;gap:9px}.logo-mark{height:30px}.logo>span{padding-left:9px}.logo small{font-size:9.5px;letter-spacing:.12em}
+  .nav-cta{gap:6px}
+  .nav-cta .btn{height:36px;font-size:13px;padding:0 12px}
+  .nav-cta .btn-line{width:36px;padding:0;font-size:0}
+  .nav-cta .btn-line:before{content:"📞";font-size:15px}
+  .menu{padding:0 14px!important;width:calc(100% + 40px)!important;margin:8px -20px 0!important;gap:4px!important;font-size:13.5px!important;align-items:flex-start}
+  .menu a{padding:10px 0 9px!important;letter-spacing:-.03em}
+  .menu .files-link{flex-direction:column;gap:3px;align-items:center}
+  .menu .sub{gap:3px}
+  .menu .sub i{font-size:9px;padding:2px 4px}
+  .menu a.active:before{bottom:0}
+  .fab{bottom:22px}
+}
+@media (max-width:370px){.menu{font-size:12.5px!important}.logo small{display:none}}
+@media (max-width:960px){.nav-cta .btn-line{display:inline-flex!important}}
+@media (max-width:370px){
+  .menu{padding:0 10px!important;gap:2px!important;font-size:12px!important}
+  .menu .sub i{font-size:8.5px;padding:2px 3px}
+  .logo{font-size:18px}.logo-mark{height:27px}
+  .nav-cta .btn:not(.btn-line){padding:0 10px;font-size:12px}
+}
+@media (max-width:960px){.contact{grid-template-columns:minmax(0,1fr)}.info-row dd{overflow-wrap:anywhere;min-width:0}}
+@media (max-width:400px){.info-row{grid-template-columns:72px minmax(0,1fr);gap:10px}.card{padding:24px 18px}}
