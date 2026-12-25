@@ -328,3 +328,33 @@ section.first{padding-top:80px}
   .menu.end{-webkit-mask-image:none;mask-image:none}
   .menu a.active{color:var(--brass-d)}
 }
+
+/* ---------- 메뉴: 파일 보내기 (웹하드·카카오톡) ---------- */
+.menu{align-items:center}
+.menu .files-link{display:inline-flex;align-items:center;gap:8px}
+.menu .sub{display:inline-flex;gap:4px}
+.menu .sub i{font-style:normal;font-size:11.5px;font-weight:700;line-height:1;padding:4px 7px;border-radius:999px;white-space:nowrap}
+.menu .t-wh{background:var(--ink);color:#fff}
+.menu .t-kk{background:#FEE500;color:#191919}
+@media (max-width:1180px) and (min-width:961px){.menu{gap:20px}.menu .sub i{font-size:10.5px;padding:3px 6px}}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+.method{display:flex;gap:18px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:24px 26px;color:#fff;transition:transform .2s,border-color .2s}
+.method:hover{transform:translateY(-2px);border-color:var(--brass)}
+.method small{display:block;font-size:13px;color:#9aa1b0}
+.method b{display:block;font-size:20px;margin:2px 0}
+.method span{font-size:14.5px;color:#c8cdd6}
+.m-ico{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:22px;font-weight:900}
+.m-ico.wh{background:var(--brass);color:var(--ink)}
+.m-ico.kk{background:#FEE500;color:#191919}.m-ico.kk .kk-ico{width:28px;height:28px}
+.method.kk.pending{cursor:default}.method.kk.pending:hover{transform:none;border-color:rgba(255,255,255,.12)}
+@media (max-width:640px){.methods{grid-template-columns:1fr}.method{padding:20px}}
+.menu a{white-space:nowrap}
+@media (min-width:961px){
+  .menu{gap:22px}
+  .nav{gap:14px}
+}
+@media (max-width:1240px) and (min-width:961px){
+  .nav-cta .btn-line{display:none}
+  .menu{gap:16px;font-size:15.5px}
+  .logo{font-size:24px}.logo-mark{height:38px}.logo>span{padding-left:10px}
+}

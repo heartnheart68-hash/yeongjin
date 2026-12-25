@@ -22,6 +22,10 @@ const SHOP = {
 };
 
 document.querySelectorAll("[data-k]").forEach(el=>{ const v=SHOP[el.dataset.k]; if(v) el.textContent=v; else el.remove(); });
+document.querySelectorAll("[data-kakao-soft]").forEach(a=>{
+  if(SHOP.kakaoUrl){a.href=SHOP.kakaoUrl;a.target="_blank";a.rel="noopener"}
+  else{a.removeAttribute("href");a.classList.add("pending");const n=a.querySelector("[data-kakao-note]");if(n)n.textContent="카카오톡 채널 준비 중입니다 · 지금은 "+SHOP.mobile+" 문자로 보내 주세요"}
+});
 if(SHOP.kakaoUrl){ document.querySelectorAll("[data-kakao]").forEach(a=>a.href=SHOP.kakaoUrl); }
 else { document.querySelectorAll("[data-kakao],[data-kakao-row]").forEach(el=>el.remove()); document.body.classList.add("no-kakao"); }
 const yr=$("yr"); if(yr) yr.textContent=new Date().getFullYear();
