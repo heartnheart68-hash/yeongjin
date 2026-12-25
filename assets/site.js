@@ -88,6 +88,7 @@ render();
 /* ---------- UI ---------- */
 const mn=$("menu"), act=mn&&mn.querySelector(".active");
 if(mn&&act&&mn.scrollWidth>mn.clientWidth){ mn.scrollLeft=act.offsetLeft-(mn.clientWidth-act.offsetWidth)/2; }
+if(mn){ const fade=()=>mn.classList.toggle("end",mn.scrollLeft+mn.clientWidth>=mn.scrollWidth-4); mn.addEventListener("scroll",fade,{passive:true}); fade(); }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 const hd=document.querySelector("header");
